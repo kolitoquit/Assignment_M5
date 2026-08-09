@@ -31,21 +31,68 @@ class Album {
     }
 }
 
+// Store artists/albums in an array
+        const albumData = [
+            {
+                artist: "Lady Gaga",
+                title: "Mayhem"
+            },
+            {
+                artist: "Bruno Mars",
+                title: "Romantic Tour"
+            },
+            {
+                artist: "Lorde",
+                title: "Pure Heroine"
+            }
+        ];
+
 var jbox = new Jukebox()
-const album1 = new Album('Operation Ivy', 'Energy')
-const album2 = new Album('Blink 182', 'Dude Ranch')
-const album3 = new Album('New Found Glory', 'Sticks and Stones')
 
-jbox.addAlbum(album1)
-jbox.addAlbum(album2)
-jbox.addAlbum(album3)
+  const albumSelect = document.getElementById("albumSelect");
+  const output = document.getElementById("output");
 
-album1.play()
-album2.play()
-album2.play()
-album2.play()
-album2.play()
-album2.play()
-album3.play()
 
-console.log(`Your favorite album is: ${jbox.favoriteAlbum()}`)
+// Loop through albumData
+        for (let i = 0; i < albumData.length; i++) {
+
+            // Create a new Album instance
+            const album = new Album(
+                albumData[i].artist,
+                albumData[i].title
+            );
+
+            // Add album to Jukebox
+            jbox.addAlbum(album);
+
+            // Add album to dropdown
+            const option = document.createElement("option");
+
+            option.value = i;
+            option.textContent =
+                albumData[i].artist + " - " + albumData[i].title;
+
+            albumSelect.appendChild(option);
+        }
+
+
+        // Play selected album
+        document.getElementById("playButton").onclick = function() {
+
+            const selectedIndex = albumSelect.value;
+            const selectedAlbum = jbox.albums[selectedIndex];
+
+            selectedAlbum.play();
+
+            output.textContent =
+                "Now playing: " + selectedAlbum.display();
+        };
+
+
+        // Display favorite album
+        document.getElementById("favoriteButton").onclick = function() {
+
+            output.textContent =
+                "Your favorite album is: " +
+                jbox.favoriteAlbum();
+        };
